@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Garage data is read and written only through `src/lib/garage-store.ts`; pure rules live in `src/lib/garage.ts`. Why: storage can move to Lovable Cloud by changing one file.
+- Every user-facing string goes through `useI18n()` in `src/lib/i18n.ts` with a Bosnian and an English entry. Why: the app is bilingual.
+- Pages that show garage data render inside `AppShell`, which waits for hydration. Why: the data lives in the browser and must not be server-rendered.
