@@ -31,11 +31,12 @@ export function VehicleFormDialog({ children }: { children: ReactNode }) {
   const [form, setForm] = useState(blank);
   const [fuel, setFuel] = useState<Fuel>("diesel");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   const set = (key: keyof typeof blank) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!form.make.trim() || !form.model.trim() || !form.plate.trim()) {
       setError(t("err.required"));
@@ -51,15 +52,24 @@ export function VehicleFormDialog({ children }: { children: ReactNode }) {
       setError(t("err.number"));
       return;
     }
-    garageActions.addVehicle({
-      make: form.make.trim(),
-      model: form.model.trim(),
-      year,
-      plate: form.plate.trim().toUpperCase(),
-      fuel,
-      startMileage: Math.round(mileage),
-      registrationExpires: form.registration,
-    });
+    setError("");
+    setBusy(true);
+    try {
+      await garageActions.addVehicle({
+        make: form.make.trim(),
+        model: form.model.trim(),
+        year,
+        plate: form.plate.trim().toUpperCase(),
+        fuel,
+        startMileage: Math.round(mileage),
+        registrationExpires: form.registration,
+      });
+    } catch {
+      setError(t("err.save"));
+      return;
+    } finally {
+      setBusy(false);
+    }
     toast.success(t("veh.saved"));
     setOpen(false);
   }
@@ -137,7 +147,7 @@ export function VehicleFormDialog({ children }: { children: ReactNode }) {
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit">{t("common.save")}</Button>
+            <Button type="submit" disabled={busy}>{t("common.save")}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

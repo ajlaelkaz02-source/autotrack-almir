@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Car, Receipt, Wrench } from "lucide-react";
+import { AccountControl } from "@/components/account-control";
 import { LanguageSwitch } from "@/components/language-switch";
 import { Logo } from "@/components/logo";
 import { Plate } from "@/components/plate";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/lib/auth";
 import { formatDate, formatKm, formatMoney } from "@/lib/format";
 import { currentMileage, EXAMPLE_GARAGE, sortByDateDesc, totalCost } from "@/lib/garage";
 import { categoryKey, useI18n } from "@/lib/i18n";
@@ -28,6 +30,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { t, lang } = useI18n();
+  const auth = useAuth();
   const car = EXAMPLE_GARAGE.vehicles[0];
   const carRecords = sortByDateDesc(
     EXAMPLE_GARAGE.records.filter((r) => r.vehicleId === car?.id),
@@ -48,9 +51,7 @@ function Index() {
         </Link>
         <div className="ml-auto flex items-center gap-2">
           <LanguageSwitch />
-          <Button asChild variant="outline" size="sm">
-            <Link to="/login">{t("nav.signIn")}</Link>
-          </Button>
+          <AccountControl />
         </div>
       </header>
 
@@ -71,9 +72,11 @@ function Index() {
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link to="/login">{t("nav.signIn")}</Link>
-              </Button>
+              {!auth.user && (
+                <Button asChild size="lg" variant="outline">
+                  <Link to="/login">{t("nav.signIn")}</Link>
+                </Button>
+              )}
             </div>
           </div>
 

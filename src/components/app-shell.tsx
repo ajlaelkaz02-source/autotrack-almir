@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { Car, Gauge, Receipt } from "lucide-react";
 import type { ReactNode } from "react";
+import { AccountControl } from "@/components/account-control";
 import { LanguageSwitch } from "@/components/language-switch";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { reloadGarage, useGarageSession } from "@/lib/garage-store";
 import { useI18n } from "@/lib/i18n";
 
 const NAV = [
@@ -20,6 +22,8 @@ const activeClass = "bg-accent text-accent-foreground";
 export function AppShell({ children }: { children: ReactNode }) {
   const hydrated = useHydrated();
   const { t } = useI18n();
+  const session = useGarageSession();
+  const ready = hydrated && session.ready && !session.loading;
 
   const nav = NAV.map((item) => (
     <Link key={item.to} to={item.to} className={linkClass} activeProps={{ className: activeClass }}>
@@ -39,15 +43,20 @@ export function AppShell({ children }: { children: ReactNode }) {
           <nav className="ml-6 hidden gap-1 md:flex">{nav}</nav>
           <div className="ml-auto flex items-center gap-2">
             <LanguageSwitch />
-            <Button asChild variant="outline" size="sm">
-              <Link to="/login">{t("nav.signIn")}</Link>
-            </Button>
+            <AccountControl />
           </div>
         </div>
         <nav className="flex gap-1 overflow-x-auto border-t px-2 py-1 md:hidden">{nav}</nav>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8">
-        {hydrated ? (
+        {ready && session.failed ? (
+          <div role="alert" className="rounded-lg border border-dashed p-6">
+            <p className="font-medium text-destructive">{t("err.load")}</p>
+            <Button variant="outline" className="mt-4" onClick={reloadGarage}>
+              {t("common.retry")}
+            </Button>
+          </div>
+        ) : ready ? (
           children
         ) : (
           <div className="space-y-4" aria-hidden="true">

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { VehicleFormDialog } from "@/components/vehicle-form-dialog";
 import { formatMoney, monthLabels, todayIso } from "@/lib/format";
 import { monthlyCosts, sortByDateDesc, totalCost } from "@/lib/garage";
-import { garageActions, useGarage } from "@/lib/garage-store";
+import { garageActions, useGarage, useGarageSession } from "@/lib/garage-store";
 import { useI18n } from "@/lib/i18n";
 
 const title = "Pregled — AutoTrack";
@@ -41,6 +41,7 @@ function DashboardPage() {
 function Dashboard() {
   const { t, lang } = useI18n();
   const garage = useGarage();
+  const guest = useGarageSession().userId === null;
   const year = Number(todayIso().slice(0, 4));
   const months = monthlyCosts(garage.records, year);
   const max = Math.max(...months, 1);
@@ -94,10 +95,14 @@ function Dashboard() {
       {!garage.example && garage.vehicles.length === 0 && (
         <div className="mb-6 rounded-lg border border-dashed p-6">
           <p className="text-muted-foreground">{t("veh.empty")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{t("dash.localNote")}</p>
-          <Button variant="outline" className="mt-4" onClick={() => garageActions.loadExamples()}>
-            {t("dash.loadExamples")}
-          </Button>
+          {guest && (
+            <>
+              <p className="mt-1 text-sm text-muted-foreground">{t("dash.localNote")}</p>
+              <Button variant="outline" className="mt-4" onClick={() => garageActions.loadExamples()}>
+                {t("dash.loadExamples")}
+              </Button>
+            </>
+          )}
         </div>
       )}
 

@@ -112,9 +112,13 @@ function VehicleDetail() {
               <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
               <AlertDialogAction
                 onClick={() => {
-                  garageActions.removeVehicle(vehicle.id);
-                  toast.success(t("veh.deleted"));
-                  void navigate({ to: "/vehicles" });
+                  garageActions.removeVehicle(vehicle.id).then(
+                    () => {
+                      toast.success(t("veh.deleted"));
+                      void navigate({ to: "/vehicles" });
+                    },
+                    () => toast.error(t("err.delete")),
+                  );
                 }}
               >
                 {t("common.delete")}
@@ -181,7 +185,9 @@ function VehicleDetail() {
                     variant="ghost"
                     size="icon"
                     aria-label={`${t("mil.delete")}: ${formatDate(m.date, lang)}`}
-                    onClick={() => garageActions.removeMileage(m.id)}
+                    onClick={() => {
+                      garageActions.removeMileage(m.id).catch(() => toast.error(t("err.delete")));
+                    }}
                   >
                     <Trash2 className="size-4" aria-hidden="true" />
                   </Button>

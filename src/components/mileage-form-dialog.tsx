@@ -21,8 +21,9 @@ export function MileageFormDialog({ vehicleId, children }: { vehicleId: string; 
   const [date, setDate] = useState("");
   const [km, setKm] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!date || !km.trim()) {
       setError(t("err.required"));
@@ -33,7 +34,16 @@ export function MileageFormDialog({ vehicleId, children }: { vehicleId: string; 
       setError(t("err.number"));
       return;
     }
-    garageActions.addMileage({ vehicleId, date, km: Math.round(value) });
+    setError("");
+    setBusy(true);
+    try {
+      await garageActions.addMileage({ vehicleId, date, km: Math.round(value) });
+    } catch {
+      setError(t("err.save"));
+      return;
+    } finally {
+      setBusy(false);
+    }
     toast.success(t("mil.saved"));
     setOpen(false);
   }
@@ -75,7 +85,7 @@ export function MileageFormDialog({ vehicleId, children }: { vehicleId: string; 
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit">{t("common.save")}</Button>
+            <Button type="submit" disabled={busy}>{t("common.save")}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

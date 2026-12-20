@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Garage data is read and written only through `src/lib/garage-store.ts`; pure rules live in `src/lib/garage.ts`. Why: storage can move to Lovable Cloud by changing one file.
+- Garage data is read and written only through `src/lib/garage-store.ts`; pure rules live in `src/lib/garage.ts`. The store keeps a guest garage (localStorage) and an account garage (Supabase browser client under RLS) apart and picks one by the signed-in user; it never copies between them. Why: one place decides where data lives.
 - Every user-facing string goes through `useI18n()` in `src/lib/i18n.ts` with a Bosnian and an English entry. Why: the app is bilingual.
-- Pages that show garage data render inside `AppShell`, which waits for hydration. Why: the data lives in the browser and must not be server-rendered.
+- Pages that show garage data render inside `AppShell`, which waits for hydration. Why: the data and the session live in the browser and must not be server-rendered.
+- Sign-in state lives in `src/lib/auth.ts`: one Supabase auth listener started from `__root.tsx`, read with `useAuth()`. Pages stay public; data access is enforced by RLS. Why: guests use the same pages in demo mode.

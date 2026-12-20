@@ -41,6 +41,7 @@ export function RecordFormDialog({ vehicles, fixedVehicleId, children }: Props) 
   const [cost, setCost] = useState("");
   const [workshop, setWorkshop] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   function reset() {
     setVehicleId(fixedVehicleId ?? vehicles[0]?.id ?? "");
@@ -53,7 +54,7 @@ export function RecordFormDialog({ vehicles, fixedVehicleId, children }: Props) 
     setError("");
   }
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (!vehicleId || !date || !description.trim() || !cost.trim()) {
       setError(t("err.required"));
@@ -69,15 +70,24 @@ export function RecordFormDialog({ vehicles, fixedVehicleId, children }: Props) 
       setError(t("err.number"));
       return;
     }
-    garageActions.addRecord({
-      vehicleId,
-      date,
-      category,
-      description: description.trim(),
-      mileage: mileageValue === null ? null : Math.round(mileageValue),
-      cost: Math.round(costValue * 100) / 100,
-      workshop: workshop.trim(),
-    });
+    setError("");
+    setBusy(true);
+    try {
+      await garageActions.addRecord({
+        vehicleId,
+        date,
+        category,
+        description: description.trim(),
+        mileage: mileageValue === null ? null : Math.round(mileageValue),
+        cost: Math.round(costValue * 100) / 100,
+        workshop: workshop.trim(),
+      });
+    } catch {
+      setError(t("err.save"));
+      return;
+    } finally {
+      setBusy(false);
+    }
     toast.success(t("rec.saved"));
     setOpen(false);
   }
@@ -175,7 +185,7 @@ export function RecordFormDialog({ vehicles, fixedVehicleId, children }: Props) 
             <Button type="button" variant="outline" onClick={() => setOpen(false)}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit">{t("common.save")}</Button>
+            <Button type="submit" disabled={busy}>{t("common.save")}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

@@ -49,8 +49,10 @@ export function RecordList({ records, vehicles, deletable = false, emptyText }: 
                   size="icon"
                   aria-label={`${t("rec.delete")}: ${r.description}`}
                   onClick={() => {
-                    garageActions.removeRecord(r.id);
-                    toast.success(t("rec.deleted"));
+                    garageActions.removeRecord(r.id).then(
+                      () => toast.success(t("rec.deleted")),
+                      () => toast.error(t("err.delete")),
+                    );
                   }}
                 >
                   <Trash2 className="size-4" aria-hidden="true" />
