@@ -19,19 +19,86 @@ Cilj aplikacije je omogućiti korisnicima da na jednom mjestu jednostavno vode e
 - Prikaz detalja pojedinačnog vozila
 - Prikaz statistike troškova
 - Praćenje isteka registracije
-- Bosanski i engleski jezik 
+- Bosanski i engleski jezik
 - Demo način rada bez registracije
 - Prilagođen prikaz za računare i mobilne uređaje
 
 ## Korištene tehnologije
 
-- React
+- React 19
 - TypeScript
-- Tailwind CSS
+- Tailwind CSS 4
 - Vite
 - Supabase
+- TanStack Router
+- Radix UI
+- Recharts
 - Lovable
-- GitHub
+- Git i GitHub
+
+## Izgled aplikacije
+
+### Početna stranica
+
+![AutoTrack početna stranica](./autotrack-preview.png)
+
+### Pregled vozila i troškova
+
+![AutoTrack dashboard](./autotrack-dashboard.png)
+
+Prikazane slike sadrže demo podatke aplikacije.
+
+## Instalacija i pokretanje projekta
+
+Za lokalno pokretanje potrebno je imati instalirane Git, Node.js i Bun.
+
+Preuzimanje projekta:
+
+```bash
+git clone https://github.com/ajlaelkaz02-source/autotrack-almir.git
+cd autotrack-almir
+```
+
+Instalacija zavisnosti:
+
+```bash
+bun install
+```
+
+Pokretanje aplikacije:
+
+```bash
+bun run dev
+```
+
+Izgradnja produkcijske verzije:
+
+```bash
+bun run build
+```
+
+Za korištenje autentikacije i baze podataka potrebno je imati odgovarajuću Supabase konfiguraciju.
+
+## Struktura projekta
+
+```text
+autotrack-almir/
+├── public/
+├── src/
+├── supabase/
+├── README.md
+├── package.json
+├── vite.config.ts
+├── autotrack-preview.png
+└── autotrack-dashboard.png
+```
+
+- public/ - javni resursi aplikacije
+- src/ - izvorni kod aplikacije
+- supabase/ - konfiguracija i migracije baze podataka
+- README.md - dokumentacija projekta
+- package.json - zavisnosti i komande projekta
+- vite.config.ts - konfiguracija Vite alata
 
 ## Baza podataka
 
@@ -49,7 +116,7 @@ Pomoću Row Level Security (RLS) pravila pristup podacima ograničen je na njiho
 
 Lovable je korišten za generisanje i razvoj aplikacije na osnovu pripremljenih promptova.
 
-ChatGPT je korišten kao pomoć pri  pripremi promptova, rješavanju problema i sigurnosnih postavki.
+ChatGPT je korišten kao pomoć pri pripremi promptova, rješavanju problema i sigurnosnih postavki.
 
 ## Testiranje aplikacije
 
@@ -64,13 +131,21 @@ Tokom izrade aplikacije ručno su testirane sljedeće funkcionalnosti:
 - Čuvanje podataka nakon ponovne prijave
 - Odvojenost podataka različitih korisnika
 
+## Buduća unapređenja
+
+- Automatski podsjetnici za servis i registraciju
+- Izvoz evidencije troškova u PDF dokument
+- Naprednije filtriranje troškova
+- Dodavanje fotografija vozila
+- Tamni način prikaza (Dark Mode)
+
 ## Link aplikacije
 
-https://autotrack-almir.lovable.app
+[Otvori AutoTrack aplikaciju](https://autotrack-almir.lovable.app)
 
 ## Link GitHub repozitorija
 
-https://github.com/ajlaelkaz02-source/autotrack-almir
+[AutoTrack GitHub Repository](https://github.com/ajlaelkaz02-source/autotrack-almir)
 
 ## Zaključak
 
