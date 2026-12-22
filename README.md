@@ -172,4 +172,14 @@ Na osnovu povratnih informacija profesora, dokumentacija projekta dopunjena je d
 
 #### Tabela mileage_logs
 
+![Supabase mileage logs](./supabase-mileage-logs.png)
+
+### Izgled aplikacije nakon prijave korisnika
+
+![AutoTrack authenticated dashboard](./autotrack-logged-in.png)
+
+Screenshotovi prikazuju unesene podatke u Supabase bazi i prikaz aplikacije nakon prijave korisnika.
+
+Radi zaštite privatnosti, e-mail adresa, registarske oznake i identifikatori zapisa su prekriveni.
+
 Projekat je izrađen u okviru kursa From Code to Career, 2026.
