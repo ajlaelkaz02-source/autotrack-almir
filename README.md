@@ -55,7 +55,7 @@ Za lokalno pokretanje potrebno je imati instalirane Git, Node.js i Bun.
 Preuzimanje projekta:
 
 ```bash
-git clone https://github.com/ajlaelkaz02-source/autotrack-almir.git
+git clone https://github.com/almir-fejzic/autotrack-almir.git
 cd autotrack-almir
 ```
 
@@ -145,7 +145,7 @@ Tokom izrade aplikacije ručno su testirane sljedeće funkcionalnosti:
 
 ## Link GitHub repozitorija
 
-[AutoTrack GitHub Repository](https://github.com/ajlaelkaz02-source/autotrack-almir)
+[AutoTrack GitHub Repository](https://github.com/almir-fejzic/autotrack-almir)
 
 ## Zaključak
 
