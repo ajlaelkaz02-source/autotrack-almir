@@ -152,5 +152,24 @@ Tokom izrade aplikacije ručno su testirane sljedeće funkcionalnosti:
 Izradom ovog projekta primijenjena su znanja o korištenju AI alata, razvoju React aplikacije, povezivanju sa bazom podataka, autentikaciji korisnika i testiranju funkcionalnosti.
 
 Projekat predstavlja funkcionalnu prvu verziju proizvoda (MVP), koja se u budućnosti može dodatno unapređivati.
+## Dodatna dokumentacija
+
+Na osnovu povratnih informacija profesora, dokumentacija projekta dopunjena je detaljnim opisom prompta i dokazima rada aplikacije i baze podataka.
+
+### Prompt za razvoj aplikacije
+
+[Detaljna dokumentacija Lovable prompta](./PROMPT.md)
+
+### Supabase baza podataka
+
+#### Tabela vehicles
+
+![Supabase vehicles](./supabase-vehicles.png)
+
+#### Tabela expenses
+
+![Supabase expenses](./supabase-expenses.png)
+
+#### Tabela mileage_logs
 
 Projekat je izrađen u okviru kursa From Code to Career, 2026.
